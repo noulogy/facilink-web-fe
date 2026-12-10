@@ -39,7 +39,7 @@ export const LoginPage: React.FC = () => {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-extrabold text-white tracking-tight">Fasi<span className="text-sky-400">Link</span></h1>
+          <h1 className="text-3xl font-extrabold text-white tracking-tight">Faci<span className="text-sky-400">Link</span></h1>
           <p className="text-slate-400 text-sm mt-1">Campus Facility & Schedule Manager (Web)</p>
         </div>
 
