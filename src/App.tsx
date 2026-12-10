@@ -45,7 +45,16 @@ export const App: React.FC = () => {
       {currentRoute === 'schedules' && <SchedulesPage />}
       {currentRoute === 'alternatives' && <AlternativeSchedulePage />}
       {currentRoute === 'inventory' && <InventoryPage />}
-      {currentRoute === 'my-requests' && <MyRequestsPage />}
+      {currentRoute === 'my-requests' && (
+        user?.role !== 'ADMIN' ? (
+          <MyRequestsPage />
+        ) : (
+          <div className="bg-white p-8 rounded-xl shadow-sm text-center">
+            <h3 className="text-lg font-bold text-rose-600">Akses Ditolak</h3>
+            <p className="text-slate-500 text-sm mt-1">Halaman pengajuan saya hanya dapat diakses oleh pengguna (User).</p>
+          </div>
+        )
+      )}
       {currentRoute === 'approvals' && (
         user?.role === 'ADMIN' ? (
           <AdminApprovalsPage />

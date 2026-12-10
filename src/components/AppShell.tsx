@@ -31,7 +31,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children, activeKey, onNavig
     { key: 'schedules', icon: <CalendarOutlined />, label: 'Jadwal Kuliah' },
     { key: 'alternatives', icon: <SwapOutlined />, label: 'Cari Alternatif Jadwal' },
     { key: 'inventory', icon: <InboxOutlined />, label: 'Katalog Inventaris' },
-    { key: 'my-requests', icon: <CheckCircleOutlined />, label: 'Pengajuan Saya' },
+    ...(!isAdmin
+      ? [{ key: 'my-requests', icon: <CheckCircleOutlined />, label: 'Pengajuan Saya' }]
+      : []),
     ...(isAdmin
       ? [{ key: 'approvals', icon: <CheckCircleOutlined className="text-amber-500" />, label: 'Pusat Persetujuan (Admin)' }]
       : []),
